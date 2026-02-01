@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    ALGORITHME CONTROLE_TABLEAUX
+
+// ====================
+// PROBLEME 1
+// ====================
+Variables
+    T1, T2 : tableaux d’entiers
+    i, j : entiers
+    somme : entier
+    trouve : booléen
+
+Début
+    somme ← 0
+
+    Pour i ← 0 à longueur(T1)-1 faire
+        trouve ← faux
+        Pour j ← 0 à longueur(T2)-1 faire
+            Si T1[i] = T2[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+        Si trouve = faux alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    Pour i ← 0 à longueur(T2)-1 faire
+        trouve ← faux
+        Pour j ← 0 à longueur(T1)-1 faire
+            Si T2[i] = T1[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+        Si trouve = faux alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher somme
+
+
+// ====================
+// PROBLEME 2
+// ====================
+
+Fonction dot_product(v1, v2 : tableaux de réels, n : entier) : réel
+Variables
+    i : entier
+    ps : réel
+Début
+    ps ← 0
+    Pour i ← 0 à n-1 faire
+        ps ← ps + (v1[i] * v2[i])
+    FinPour
+    Retourner ps
+FinFonction
+
+
+Variables
+    v1, v2 : tableaux de réels
+    ps : réel
+    k, n : entiers
+
+Début
+    Lire n
+
+    Pour k ← 1 à n faire
+        Lire v1, v2
+        ps ← dot_product(v1, v2, longueur(v1))
+
+        Si ps = 0 alors
+            Afficher "Vecteurs orthogonaux"
+        Sinon
+            Afficher "Vecteurs non orthogonaux"
+        FinSi
+    FinPour
+Fin
+
+</body>
+</html>
